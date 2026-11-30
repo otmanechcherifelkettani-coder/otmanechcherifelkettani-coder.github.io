@@ -1,0 +1,4 @@
+# Every change to memory needs a review from its owners. Add team handles per folder as teams join,
+# e.g. /runbooks/payments-*  @org/payments
+*                @otmanechcherifelkettani-coder
+/patterns/guardrails.md  @otmanechcherifelkettani-coder

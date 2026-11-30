@@ -1,0 +1,19 @@
+name: agent-memory
+on:
+  pull_request:
+    paths: ["agent-memory/**"]
+  push:
+    branches: [main]
+    paths: ["agent-memory/**"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate entries and INDEX.md
+        run: python3 agent-memory/scripts/memory.py check
+      - name: List entries due for re-verification
+        run: python3 agent-memory/scripts/memory.py stale
