@@ -1,0 +1,1 @@
+Voici Admi, l'assistant WhatsApp de HESTIM pour les futurs étudiants. Ils écrivent en darija, en arabe ou en anglais ; Admi répond en français clair, avec les programmes lus en direct dans Odoo, et passe la main à un conseiller dès qu'ils veulent s'inscrire.

@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; font-family: Roboto, sans-serif; }
+    #o-ground { position:absolute; inset:0; background: var(--navy); clip-path: circle(0px at 185px 258px); }
+    #o-glow { position:absolute; inset:0; background: radial-gradient(circle at 50% 40%, rgba(20,163,139,.22), rgba(20,163,139,0) 46%); opacity:0; }
+    .stack { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding-bottom:40px; }
+    #o-mark { width:176px; height:176px; border-radius:54px; background: var(--teal); display:grid; place-items:center; color:#fff; font-weight:700; font-size:96px; position:relative; opacity:0; }
+    #o-dot { position:absolute; right:-12px; top:-12px; width:44px; height:44px; border-radius:50%; background: var(--dot); border:8px solid var(--navy); }
+    #o-word { font-size:132px; font-weight:700; color:#fff; letter-spacing:-.03em; margin-top:34px; line-height:1; opacity:0; }
+    #o-tag { font-size:46px; color:#fff; margin-top:36px; text-align:center; max-width:1500px; line-height:1.3; }
+    #o-tag .w { display:inline-block; opacity:0; }
+    #o-tag .acc { color: var(--teal-light); }
+    #o-foot { position:absolute; left:0; right:0; bottom:70px; display:flex; justify-content:center; gap:40px; color:rgba(255,255,255,.62); font-size:24px; letter-spacing:.04em; opacity:0; }
+    #o-foot b { color:#fff; font-weight:500; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <div id="o-ground"></div>
+    <div id="o-glow"></div>
+    <div class="stack">
+      <div id="o-mark">A<div id="o-dot"></div></div>
+      <div id="o-word">Admi</div>
+      <div id="o-tag"><span class="w " id="ow-0">Admi</span> <span class="w " id="ow-1">answers</span> <span class="w " id="ow-2">prospects.</span><br><span class="w acc" id="oa-0">You</span> <span class="w acc" id="oa-1">take</span> <span class="w acc" id="oa-2">over</span> <span class="w acc" id="oa-3">when</span> <span class="w acc" id="oa-4">it</span> <span class="w acc" id="oa-5">matters.</span></div>
+    </div>
+    <div id="o-foot"><span>WhatsApp · Console · Odoo</span><b>FISSA × HESTIM</b></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Navy iris opens from the console's Admi mark
+    tl.fromTo("#o-ground", { clipPath: "circle(0px at 185px 258px)" }, { clipPath: "circle(2300px at 185px 258px)", duration: 0.6, ease: "power2.inOut" }, 0);
+    tl.fromTo("#o-glow", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.3);
+    // beat-locked: mark lands on the music (see build.mjs)
+    tl.fromTo("#o-mark", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.5)" }, 0.43);
+    tl.fromTo("#o-dot", { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 0.65);
+    tl.fromTo("#o-word", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.73);
+    document.querySelectorAll("#o-tag .w").forEach((w, i) =>
+      tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out" }, 1.03 + i * 0.067));
+    tl.fromTo("#o-foot", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 1.93);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

@@ -1,0 +1,128 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; font-family: Roboto, sans-serif; color: var(--ink); }
+    #chat-cols { position:absolute; inset:0; }
+    .cap { position:absolute; left:150px; top:0; bottom:0; width:1000px; display:flex; flex-direction:column; justify-content:center; }
+    .eyebrow { font-size:26px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color: var(--teal-dark); margin-bottom:26px; opacity:0; }
+    .head { font-size:84px; font-weight:700; line-height:1.08; letter-spacing:-.02em; color: var(--navy); }
+    .head .w { display:inline-block; opacity:0; }
+    .head .acc { color: var(--teal-dark); }
+    .gloss { font-size:32px; color: var(--muted); margin-top:26px; opacity:0; }
+    .pill { margin-top:34px; align-self:flex-start; display:flex; align-items:center; gap:12px; background: var(--note); color: var(--note-ink);
+            font-size:26px; padding:12px 22px; border-radius:14px; box-shadow:0 2px 6px rgba(11,46,79,.08); opacity:0; }
+    .pill i { width:12px; height:12px; border-radius:50%; background: var(--teal); display:block; }
+    #phone { position:absolute; left:1190px; top:56px; width:480px; height:968px; border-radius:66px; background:#0f1a24; padding:14px;
+             box-shadow:0 40px 90px rgba(11,46,79,.28); opacity:0; }
+    .screen { width:100%; height:100%; border-radius:53px; overflow:hidden; display:flex; flex-direction:column; background: var(--chat);
+              background-image: radial-gradient(rgba(11,46,79,.09) 1.6px, transparent 1.8px); background-size:22px 22px; }
+    .ph-head { background: var(--navy); color:#fff; height:112px; padding:34px 20px 0; display:flex; align-items:center; gap:14px; flex:none; }
+    .chev { font-size:34px; opacity:.8; margin-right:2px; }
+    .mark { width:52px; height:52px; border-radius:17px; background: var(--teal); display:grid; place-items:center; font-weight:700; font-size:25px; position:relative; color:#fff; flex:none; }
+    .mark::after { content:""; position:absolute; right:-4px; top:-4px; width:15px; height:15px; border-radius:50%; background: var(--dot); border:3px solid var(--navy); }
+    .ph-head b { display:block; font-size:23px; }
+    .ph-head span { font-size:17px; opacity:.75; }
+    .thread { flex:1; padding:18px 18px; display:flex; flex-direction:column; gap:14px; }
+    .day { align-self:center; background:#fff; color: var(--muted); font-size:16px; padding:4px 14px; border-radius:9px; box-shadow:0 1px 1px rgba(0,0,0,.05); opacity:0; }
+    .msg { max-width:80%; padding:10px 14px 7px; border-radius:16px; font-size:21px; line-height:1.38; box-shadow:0 1px 1px rgba(0,0,0,.06); opacity:0; }
+    .msg.user { align-self:flex-end; background:#fff; border-top-right-radius:4px; transform-origin:100% 100%; }
+    .msg.bot { align-self:flex-start; background: var(--admi); border-top-left-radius:4px; transform-origin:0 100%; }
+    .msg .by { font-size:16px; font-weight:700; color: var(--admi-ink); margin-bottom:3px; }
+    .msg .ln { display:block; } .msg .ln.gap { height:.55em; }
+    .msg .at { font-size:14px; color:#56636f; text-align:right; margin-top:2px; }
+    .slot { position:relative; align-self:flex-start; max-width:80%; display:flex; }
+    .slot .msg { max-width:100%; }
+    .typing { position:absolute; left:0; top:0; background: var(--admi); border-radius:16px; border-top-left-radius:4px; padding:14px 16px;
+              display:flex; gap:6px; align-items:center; box-shadow:0 1px 1px rgba(0,0,0,.06); opacity:0; white-space:nowrap; }
+    .typing span { width:9px; height:9px; border-radius:50%; background: var(--admi-ink); display:block; }
+    .typing em { font-size:16px; color: var(--admi-ink); margin-left:6px; font-style:normal; }
+    .ph-input { height:84px; flex:none; background:#f7f9fb; display:flex; align-items:center; gap:12px; padding:0 16px 10px; }
+    .ph-input div { flex:1; height:50px; border-radius:25px; background:#fff; color:#66727f; font-size:19px; display:flex; align-items:center; padding-left:20px; }
+    .ph-input i { width:50px; height:50px; border-radius:50%; background: var(--teal); display:grid; place-items:center; }
+  </style>
+  <div id="root" data-composition-id="chat" data-width="1920" data-height="1080">
+    <div id="chat-cols">
+      <div class="cap" id="cap1">
+        <div class="eyebrow" id="c1-eb">A prospective student · WhatsApp</div>
+        <div class="head" id="c1-h"><span class="w " id="c1w-0">“Ina</span> <span class="w " id="c1w-1">master</span> <span class="w " id="c1w-2">3andkoum ?”</span></div>
+        <div class="gloss" id="c1-g">Darija for “Do you have master’s programmes?”</div>
+      </div>
+      <div class="cap" id="cap2">
+        <div class="eyebrow" id="c2-eb">Admi · programmes live from Odoo</div>
+        <div class="head"><span class="w " id="c2w-0">Any</span> <span class="w " id="c2w-1">language</span> <span class="w " id="c2w-2">in.</span><br><span class="w acc" id="c2a-0">French</span> <span class="w acc" id="c2a-1">out.</span></div>
+      </div>
+      <div class="cap" id="cap3">
+        <div class="eyebrow" id="c3-eb">Hand-over · admissions</div>
+        <div class="head"><span class="w " id="c3w-0">Ready</span> <span class="w " id="c3w-1">to</span> <span class="w " id="c3w-2">apply?</span><br><span class="w acc" id="c3a-0">Straight</span> <span class="w acc" id="c3a-1">to</span> <span class="w acc" id="c3a-2">a</span> <span class="w acc" id="c3a-3">person.</span></div>
+        <div class="pill" id="c3-pill"><i></i>Admi a transmis à admissions</div>
+      </div>
+      <div id="phone">
+        <div class="screen">
+          <div class="ph-head"><span class="chev">‹</span><div class="mark">A</div><div><b>HESTIM</b><span>Admi · assistant virtuel</span></div></div>
+          <div class="thread">
+            <div class="day" id="p-day">Aujourd’hui</div>
+            <div class="msg user" id="p-u1">Ina master 3andkoum ?<div class="at">21:14</div></div>
+            <div class="slot">
+              <div class="msg bot" id="p-a1"><div class="by">✦ Admi</div><span class="ln">Bonjour ! Voici nos masters :</span><span class="ln gap"></span><span class="ln">• <b>Master QHSE</b></span><span class="ln">• <b>Master Supply Chain</b></span><span class="ln gap"></span><span class="ln">Lequel vous intéresse ? Je vous donne les détails.</span><div class="at">21:14</div></div>
+              <div class="typing" id="p-t1"><span></span><span></span><span></span><em>Admi écrit…</em></div>
+            </div>
+            <div class="msg user" id="p-u2">Je veux m’inscrire en master supply chain, comment je fais ?<div class="at">21:15</div></div>
+            <div class="slot">
+              <div class="msg bot" id="p-a2"><div class="by">✦ Admi</div>Avec plaisir ! Un membre de l’équipe admissions va vous répondre ici.<div class="at">21:15</div></div>
+              <div class="typing" id="p-t2"><span></span><span></span><span></span><em>Admi écrit…</em></div>
+            </div>
+          </div>
+          <div class="ph-input"><div>Message</div><i><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const blurIn = (sel, at, d = 0.2) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power4.out" }, at);
+    const blurOut = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, at);
+    const wordsIn = (sel, at, gap = 0.07) => document.querySelectorAll(sel).forEach((w, i) =>
+      tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out" }, at + i * gap));
+    const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, scale: 0.9, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.38, ease: "expo.out" }, at);
+    const typing = (sel, at, until) => {
+      tl.fromTo(sel, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.out" }, at);
+      // three dots step through, a function of timeline time only
+      const dots = document.querySelectorAll(sel + " span");
+      for (let k = 0; at + 0.2 + k * 0.15 < until; k++) {
+        const d = dots[k % 3];
+        tl.fromTo(d, { opacity: 0.25, y: 0 }, { opacity: 0.95, y: -3, duration: 0.15, ease: "sine.inOut", yoyo: true, repeat: 1 }, at + 0.2 + k * 0.15);
+      }
+      tl.to(sel, { opacity: 0, duration: 0.1, ease: "power2.in" }, until - 0.1);
+    };
+
+    // Scene 1: phone arrives, Darija hook
+    tl.fromTo("#phone", { opacity: 0, x: 140, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.75, ease: "expo.out" }, 0.05);
+    blurIn("#c1-eb", 0.15);
+    wordsIn("#c1-h .w", 0.3, 0.09);
+    blurIn("#c1-g", 0.85, 0.25);
+    blurIn("#p-day", 0.45, 0.2);
+    pop("#p-u1", 0.75);
+    blurOut("#cap1 > *", 3.85);
+
+    // Scene 2: Admi types, answers in French
+    blurIn("#c2-eb", 4.12);
+    wordsIn("#cap2 .head .w", 4.22, 0.08);
+    typing("#p-t1", 4.27, 5.27);
+    pop("#p-a1", 5.27);
+    // the reply's lines arrive one after another (beyond the first)
+    [...document.querySelectorAll("#p-a1 .ln:not(.gap)")].slice(1).forEach((ln, i) =>
+      tl.fromTo(ln, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 5.62 + i * 0.32));
+    blurOut("#cap2 > *", 8.22);
+
+    // Scene 3: wants to apply → hand-over
+    blurIn("#c3-eb", 8.49);
+    wordsIn("#cap3 .head .w", 8.59, 0.08);
+    pop("#p-u2", 8.74);
+    typing("#p-t2", 9.16, 9.66);
+    pop("#p-a2", 9.66);
+    tl.fromTo("#c3-pill", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 10.19);
+
+    // Exit: everything blurs out on the same ground; the console arrives next
+    tl.to("#chat-cols", { opacity: 0, filter: "blur(10px)", scale: 0.97, duration: 0.26, ease: "power3.in" }, 12.7);
+    window.__timelines["chat"] = tl;
+  </script>
+</template>
