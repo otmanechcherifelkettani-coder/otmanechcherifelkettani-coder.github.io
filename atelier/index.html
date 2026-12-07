@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier Agents IA</title>
+<meta name="claude:search" content="Page d'offre de l'Atelier Agents IA de fissa lab pour l'enseignement supérieur au Maroc, avec deux formats : Sprint (1 jour) et Buildathon (2 jours). On y lit les objectifs, le déroulé, ce qu'il faut prévoir et les tarifs, avec un bouton pour afficher le prix par groupe ou par étudiant. Style landing page de startup, en lavande et vert menthe pastel, cartes arrondies et boucle d'agent animée.">
+<meta name="description" content="Deux formats de l'Atelier Agents IA de fissa lab pour l'enseignement supérieur au Maroc : Sprint (1 jour) et Buildathon (2 jours).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE occasion: a confident, friendly startup landing page for universities
+   IDEA a SaaS product page: soft pastel panels, pill buttons, the product (the agent loop) shown working
+   PICTURE the agent loop as four live cards around a step counter, the human gate pausing in mint
+   COLOUR two pastels only: lavender (dominant fields) and mint (support, "go" states); deep indigo ink, white
+   TYPE Plus Jakarta Sans 800 display + Plus Jakarta Sans text
+   LAYOUT laptop: title left, loop panel right inside one lavender hero; phone: title, loop, buttons */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#16142a);
+  --ink:light-dark(#221d4a,#efedff);
+  --muted:light-dark(#5f5a86,#b6b1dc);
+  --lav:light-dark(#e6e1ff,#2a2550);
+  --lav2:light-dark(#cfc6ff,#3b3470);
+  --lav3:light-dark(#9d90f0,#b9aeff);
+  --mint:light-dark(#d4f5e6,#1f3d36);
+  --mint2:light-dark(#a8ebcc,#2d5a4e);
+  --mint3:light-dark(#2f9e74,#8be3bd);
+  --card:light-dark(#ffffff,#1e1b38);
+  --line:light-dark(#e4e0f7,#332e5c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(56px,8vw,104px) max(5vw,16px)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;z-index:20}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--lav3);outline-offset:3px;border-radius:12px}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:10;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:8px}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:19px;text-decoration:none;margin-right:auto;letter-spacing:-.02em}
+.logo svg{width:28px;height:28px}
+.logo small{font-weight:600;color:var(--muted);font-size:14px}
+.nav a.link{text-decoration:none;font-weight:600;font-size:15px;color:var(--muted);padding:10px 14px;border-radius:999px}
+.nav a.link:hover{background:var(--lav);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:700 15px/1 inherit;font-family:inherit;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,background-color .2s ease}
+.btn:active{transform:scale(.97)}
+.btn-pri{background:var(--ink);color:var(--bg)}
+.btn-pri:hover{background:color-mix(in srgb,var(--ink) 86%,var(--lav3))}
+.btn-sec{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--lav2)}
+.btn-sec:hover{background:var(--lav)}
+
+/* Hero */
+.hero{padding:clamp(20px,3vw,36px) max(3vw,12px) 0}
+.hero-in{background:var(--lav);border-radius:clamp(24px,3vw,40px);padding:clamp(32px,5vw,72px) clamp(20px,4.5vw,64px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,56px);align-items:center;max-width:1280px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:7px 14px 7px 8px;font-size:14px;font-weight:600}
+.pill i{display:inline-block;background:var(--mint2);color:var(--ink);font-style:normal;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.hero h1{font-size:clamp(2.3rem,5vw,4rem);font-weight:800;margin-top:22px;letter-spacing:-.035em;line-height:1.03}
+.hero .lede{margin-top:20px;font-size:clamp(1.05rem,1.5vw,1.2rem);color:var(--muted);max-width:44ch}
+.hero .lede b{color:var(--ink)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+
+/* Agent loop picture */
+.loop{position:relative;background:var(--card);border-radius:28px;padding:clamp(16px,2.4vw,26px);box-shadow:0 1px 0 var(--line),0 24px 48px -28px color-mix(in srgb,var(--lav3) 55%,transparent)}
+.loop-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px;font-weight:600;color:var(--muted);margin-bottom:14px}
+.loop-top span:last-child{white-space:nowrap}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--lav2)}.dots i:nth-child(2){background:var(--mint2)}
+.ring{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ring::before{content:"";position:absolute;inset:18% 20%;border:2px dashed var(--lav2);border-radius:28px;pointer-events:none}
+.node{position:relative;z-index:1;background:var(--lav);border-radius:20px;padding:16px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;transition:background-color .35s ease,transform .35s ease}
+.node b{font-size:15.5px;font-weight:700;line-height:1.2}
+.node span{font-size:13.5px;color:var(--muted)}
+.node code{font:600 12.5px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere;min-height:1.3em}
+.node .ic{width:30px;height:30px;border-radius:10px;background:var(--card);display:grid;place-items:center;margin-bottom:10px}
+.node .ic svg{width:17px;height:17px}
+.ring>.node:nth-child(odd){padding-right:clamp(50px,6vw,64px)}
+.ring>.node:nth-child(even){padding-left:clamp(50px,6vw,64px);text-align:right}
+.ring>.node:nth-child(even) .ic{margin-left:auto}
+.node.on{background:var(--lav2);transform:translateY(-3px)}
+.node.gate.on{background:var(--mint2)}
+.hub{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(92px,12vw,118px);aspect-ratio:1;border-radius:50%;background:var(--card);box-shadow:0 0 0 8px var(--lav),0 0 0 9px var(--lav2);display:grid;place-content:center;text-align:center}
+.hub small{font-size:12px;font-weight:600;color:var(--muted)}
+.hub strong{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.hub strong em{font-style:normal;font-size:.5em;color:var(--muted)}
+.loop-foot{margin-top:14px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--lav);transition:background-color .3s ease}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--lav3)}
+.status.wait{background:var(--mint)}.status.wait i{background:var(--mint3)}
+
+/* Specs */
+.specs{padding:clamp(28px,4vw,44px) max(5vw,16px) 0}
+.specs dl{margin:0 auto;max-width:1180px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.specs div{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px}
+.specs dt{font-size:13px;color:var(--muted);font-weight:600}
+.specs dd{margin:4px 0 0;font-weight:700;font-size:15.5px;line-height:1.3}
+
+/* Sections */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,44px)}
+.kick{display:inline-block;font-size:14px;font-weight:700;color:var(--mint3);background:var(--mint);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:800}
+.head p{color:var(--muted);max-width:48ch;font-size:17px}
+.what{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.statement{font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.5;font-weight:500}
+.statement mark{background:linear-gradient(transparent 55%,var(--mint2) 55%);color:inherit;padding:0 2px}
+.defis{margin-top:clamp(32px,4vw,48px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.defi{background:var(--lav);border-radius:24px;padding:24px}
+.defi .n{width:40px;height:40px;border-radius:14px;background:var(--card);display:grid;place-items:center;margin-bottom:16px}
+.defi .n svg{width:20px;height:20px}
+.defi h3{font-size:1.2rem;font-weight:700}
+.defi p{margin-top:8px;color:var(--muted);font-size:15.5px}
+.note{margin-top:14px;color:var(--muted);font-size:15px}
+
+/* Goals */
+.goals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.goal{border-radius:24px;padding:22px 20px;background:var(--card);border:1.5px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.goal h3{font-size:1.35rem;font-weight:800}
+.goal p{color:var(--muted);font-size:15px}
+.goal p strong{color:var(--ink);font-weight:600}
+.goal .tag{margin-top:auto;align-self:start}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--lav);white-space:nowrap}
+.tag.b{background:var(--mint)}
+.goal.b{background:var(--mint);border-color:transparent}
+.goal.b .tag{background:var(--card)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+
+/* Method */
+.how{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+.aside{position:sticky;top:100px}
+.aside .intro{color:var(--muted);margin-top:16px;font-size:17px}
+.rails{margin-top:26px;display:grid;gap:10px}
+.rail{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;background:var(--lav);border-radius:20px;padding:16px}
+.rail .ic{width:40px;height:40px;border-radius:12px;background:var(--card);display:grid;place-items:center}
+.rail .ic svg{width:20px;height:20px}
+.rail p{font-size:15px;color:var(--muted)}
+.rail b{color:var(--ink);display:block;margin-bottom:2px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.phase{font-size:14px;font-weight:700;color:var(--muted);padding:14px 0 2px;display:flex;align-items:center;gap:10px}
+.phase::after{content:"";flex:1;height:1.5px;background:var(--line)}
+.step{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px 22px}
+.step.b{background:var(--mint);border-color:transparent}
+.step-top{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
+.step h3{font-size:1.2rem;font-weight:700}
+.step p{margin-top:8px;color:var(--muted);font-size:15.5px}
+.step.b .tag{background:var(--card)}
+.onsite{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.onsite>div{border-radius:28px;padding:clamp(24px,3.4vw,40px)}
+.onsite>div:first-child{background:var(--lav)}
+.onsite>div:last-child{background:var(--mint)}
+.onsite h3{font-size:clamp(1.35rem,2.2vw,1.75rem);font-weight:800}
+.onsite ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}
+.onsite li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;font-size:15.5px}
+.onsite li span{color:var(--muted)}
+.chk{width:28px;height:28px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.chk svg{width:15px;height:15px}
+
+/* Pricing */
+.pricing{background:var(--lav);border-radius:clamp(24px,3vw,40px);max-width:1280px;margin:0 auto;padding:clamp(36px,5vw,72px) clamp(16px,4vw,56px)}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:999px;background:var(--card);position:relative}
+.seg button{position:relative;z-index:1;font:700 14.5px/1 inherit;font-family:inherit;color:var(--muted);background:none;border:0;min-height:42px;padding:0 18px;border-radius:999px;cursor:pointer;transition:color .2s ease;white-space:nowrap}
+.seg button[aria-pressed=true]{color:var(--ink)}
+.seg .thumb{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--mint2);transition:transform .28s cubic-bezier(.3,.9,.3,1)}
+.seg[data-mode=student] .thumb{transform:translateX(100%)}
+.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.offer{background:var(--card);border-radius:28px;padding:clamp(24px,3.2vw,38px);display:flex;flex-direction:column;gap:22px}
+.offer.feat{box-shadow:0 0 0 3px var(--mint2)}
+.o-top{display:flex;justify-content:space-between;gap:14px;align-items:start}
+.o-name{font-size:clamp(1.6rem,2.5vw,2rem);font-weight:800}
+.o-sub{margin-top:6px;color:var(--muted);font-size:15.5px}
+.badge{background:var(--mint2);font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.amount{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.amount .v{font-size:clamp(2.6rem,5vw,3.6rem);font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.amount small{font-weight:700;font-size:15px;color:var(--muted);white-space:nowrap}
+.per{color:var(--muted);font-size:14.5px;margin-top:6px}
+.dur{display:inline-flex;gap:8px;align-items:center;background:var(--lav);border-radius:999px;padding:6px 14px 6px 6px;font-size:14px;font-weight:600;align-self:start}
+.dur b{background:var(--card);border-radius:999px;padding:3px 10px;font-size:13.5px}
+.incl{list-style:none;margin:0;padding:22px 0 0;border-top:1.5px solid var(--line);display:grid;gap:12px;flex:1}
+.incl li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;font-size:15.5px;line-height:1.45}
+.incl .chk{width:24px;height:24px;background:var(--mint)}
+.incl .chk svg{width:13px;height:13px}
+.incl .no{color:var(--muted)}
+.incl .no .chk{background:var(--lav)}
+.fit{font-size:14.5px;color:var(--muted);background:var(--lav);border-radius:16px;padding:12px 16px}
+.feat .fit{background:var(--mint)}
+.terms{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.terms span{background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+
+/* Closing */
+.closing{background:var(--mint);border-radius:clamp(24px,3vw,40px);max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,88px) clamp(20px,4.5vw,64px)}
+.closing h2{font-size:clamp(2.2rem,5vw,3.8rem);max-width:16ch}
+.next{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.next div{background:var(--card);border-radius:22px;padding:22px}
+.next em{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--lav2);font-weight:800;font-size:15px;margin-bottom:14px}
+.next b{display:block;font-size:1.12rem;line-height:1.25}
+.next span{display:block;color:var(--muted);margin-top:6px;font-size:15px}
+.closing .ctas{margin-top:28px}
+.foot{padding:32px max(5vw,16px) 40px}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px 28px;flex-wrap:wrap;color:var(--muted);font-size:14.5px}
+.foot strong{color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:1060px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}.goal:last-child{grid-column:1/-1}.specs dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){
+  .hero-in,.what,.how{grid-template-columns:minmax(0,1fr)}
+  .aside{position:static}
+  .offers,.onsite{grid-template-columns:minmax(0,1fr)}
+  .nav a.link{display:none}
+}
+@media (max-width:640px){
+  .defis,.next{grid-template-columns:minmax(0,1fr)}
+  .goals{grid-template-columns:minmax(0,1fr)}
+  .specs dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .node{min-height:96px;padding:12px}
+  .node .ic{display:none}
+  .hub{box-shadow:0 0 0 6px var(--lav),0 0 0 7px var(--lav2)}
+  .seg{width:100%}
+  .logo small{display:none}
+  .nav .btn{padding:0 16px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="dash" viewBox="0 0 24 24"><path d="M7 12h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Navigation"><div class="wrap">
+  <a class="logo" href="#top" aria-label="fissa lab"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="var(--lav2)"/><circle cx="50" cy="50" r="40" fill="none" stroke="var(--ink)" stroke-width="12"/><circle cx="84" cy="28" r="12" fill="var(--mint2)" stroke="var(--ink)" stroke-width="5"/></svg>fissa <small>lab</small></a>
+  <a class="link" href="#quoi">L'atelier</a>
+  <a class="link" href="#objectifs">Objectifs</a>
+  <a class="link" href="#methode">Déroulé</a>
+  <a class="btn btn-pri" href="#formats">Voir les tarifs</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="hero-in">
+    <div>
+      <span class="pill"><i>Nouveau</i>Atelier pour l'enseignement supérieur au Maroc</span>
+      <h1>Vos étudiants construisent leur premier agent IA.</h1>
+      <p class="lede">Un atelier pratique pour les universités et les écoles du Maroc, <b>en 1 jour ou en 2 jours</b>. En français, sans rien à installer.</p>
+      <div class="ctas">
+        <a class="btn btn-pri" href="#formats">Voir les tarifs <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-sec" href="#methode">Voir le déroulé</a>
+      </div>
+    </div>
+    <div class="loop" role="img" aria-label="La boucle d'un agent : le modèle décide, les outils exécutent, un humain valide avant d'agir, et la trace conserve chaque étape. L'agent s'arrête au bout de 8 étapes au plus.">
+      <div class="loop-top"><span class="dots"><i></i><i></i><i></i></span><span>agent · scolarité</span></div>
+      <div class="ring">
+        <div class="node" data-k="0"><div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div><b>Modèle</b></div><span>décide</span></div>
+        <div class="node" data-k="1"><div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5l3 3-8 8H6.5v-3z"/><path d="M13 8l3 3"/></svg></div><b>Outils</b></div><code id="tool">chercher_offres()</code></div>
+        <div class="node" data-k="3"><div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 15h6"/></svg></div><b>Trace</b></div><span>conserve</span></div>
+        <div class="node gate" data-k="2"><div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg></div><b>Validation humaine</b></div><span>approuve</span></div>
+        <div class="hub"><small>étape</small><strong><span id="stp">3</span><em>/8</em></strong></div>
+      </div>
+      <div class="loop-foot"><span class="status" id="st"><i></i><span id="stt">Le modèle décide</span></span></div>
+    </div>
+  </div>
+</header>
+
+<section class="specs" aria-label="Conditions de l'atelier">
+  <dl>
+    <div><dt>Formats</dt><dd>1 ou 2 jours</dd></div>
+    <div><dt>Langue</dt><dd>Français</dd></div>
+    <div><dt>Installation</dt><dd>Aucune</dd></div>
+    <div><dt>Connexion</dt><dd>Non requise</dd></div>
+    <div><dt>Données</dt><dd>Fictives (loi 09-08)</dd></div>
+    <div><dt>IA réelle</dt><dd>Claude, en option</dd></div>
+  </dl>
+</section>
+
+<main id="contenu" tabindex="-1">
+  <section class="band" id="quoi"><div class="wrap">
+    <div class="what">
+      <div><span class="kick">L'atelier</span><h2>De quoi s'agit-il ?</h2></div>
+      <p class="statement">Chaque étudiant <mark>construit un agent d'intelligence artificielle</mark>, c'est-à-dire un programme qui <mark>consulte des données à l'aide d'outils</mark>, demande l'accord d'un humain avant toute action sensible et <mark>garde la trace de ce qu'il a fait</mark>. Tout se passe dans un cahier interactif, ouvert dans le navigateur.</p>
+    </div>
+    <div class="defis">
+      <div class="defi"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg></div><h3>Service de scolarité</h3><p>Un agent qui traite les demandes d'attestation, d'inscription et de relevé de notes.</p></div>
+      <div class="defi"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5h6v2"/></svg></div><h3>Recherche de stage</h3><p>Un agent qui trouve des offres de PFE et de stage d'été adaptées au profil de l'étudiant.</p></div>
+      <div class="defi"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h4"/></svg></div><h3>Démarches administratives</h3><p>Un agent qui indique les pièces à fournir et calcule les frais d'une démarche.</p></div>
+    </div>
+    <p class="note">Chaque équipe choisit son défi. Nous pouvons aussi en préparer un pour votre filière (santé, finance, logistique…). Toutes les données sont fictives.</p>
+  </div></section>
+
+  <section class="band" id="objectifs" style="padding-top:0"><div class="wrap">
+    <div class="head">
+      <div><span class="kick">Objectifs</span><h2>Quels objectifs ?</h2></div>
+      <p class="legend"><span class="tag">Les deux formats</span><span class="tag b">Buildathon seulement</span></p>
+    </div>
+    <div class="goals">
+      <div class="goal"><h3>Expliquer</h3><p>La différence entre <strong>un chatbot qui répond et un agent qui agit</strong>, et pourquoi un modèle d'IA peut se tromper avec assurance.</p><span class="tag">Sprint et Buildathon</span></div>
+      <div class="goal"><h3>Construire</h3><p>Un agent qui <strong>consulte des données à l'aide d'outils</strong> et répond en citant ses sources.</p><span class="tag">Sprint et Buildathon</span></div>
+      <div class="goal"><h3>Encadrer</h3><p>L'agent : décider de ce qu'il a le droit de faire et <strong>exiger l'accord d'un humain</strong> avant toute action sensible.</p><span class="tag">Sprint et Buildathon</span></div>
+      <div class="goal b"><h3>Tester</h3><p>L'agent face à ce qui fait échouer les systèmes réels : <strong>information manquante, données contradictoires, panne, tentative de manipulation</strong>.</p><span class="tag">Buildathon</span></div>
+      <div class="goal b"><h3>Présenter</h3><p>Son travail <strong>preuves à l'appui</strong> : la trace de ce que l'agent a réellement fait, les résultats des tests et une auto-évaluation.</p><span class="tag">Buildathon</span></div>
+    </div>
+  </div></section>
+
+  <section class="band" id="methode" style="padding-top:0"><div class="wrap">
+    <div class="how">
+      <div class="aside">
+        <span class="kick">Déroulé</span>
+        <h2>Comment se déroule l'atelier ?</h2>
+        <p class="intro">Le cahier réunit le cours, les laboratoires guidés, un éditeur de code et des tests automatiques. L'animateur accompagne les équipes et fait le point après chaque module.</p>
+        <div class="rails">
+          <div class="rail"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><p><b>Des règles fixées d'avance.</b>Le cahier impose les outils autorisés, un nombre maximal d'étapes et la validation humaine des actions sensibles.</p></div>
+          <div class="rail"><span class="ic"><svg viewBox="0 0 24 24"><use href="#ok"/></svg></span><p><b>Des tests sur les faits.</b>Chaque test vérifie la trace des actions exécutées, et non ce que l'agent affirme avoir fait.</p></div>
+          <div class="rail"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg></span><p><b>Un modèle d'IA simulé.</b>Il fonctionne hors ligne et commet des erreurs exprès, pour que les étudiants apprennent à les repérer.</p></div>
+        </div>
+      </div>
+      <ol class="steps" aria-label="Déroulé de l'atelier">
+        <li class="phase">Apprendre</li>
+        <li class="step"><div class="step-top"><h3>Comprendre les agents</h3><span class="tag">Sprint et Buildathon</span></div><p>La boucle d'agent, le rôle du modèle, du contexte et des outils, et la règle d'or de l'atelier : la sécurité se règle dans le code, pas dans la consigne. Un quiz valide les acquis.</p></li>
+        <li class="phase">Construire</li>
+        <li class="step"><div class="step-top"><h3>Labo A · Premier agent</h3><span class="tag">Sprint et Buildathon</span></div><p>Le même agent en cinq étapes guidées : d'abord sans données, puis avec du contexte, des outils, des limites et enfin des preuves.</p></li>
+        <li class="step"><div class="step-top"><h3>Labo B · Recette réutilisable</h3><span class="tag">Sprint et Buildathon</span></div><p>Transformer ce qui a fonctionné en recette réutilisable (objectif, outils, limites, moment où passer la main à un humain), puis la tester sur trois nouvelles demandes.</p></li>
+        <li class="step b"><div class="step-top"><h3>Choisir un défi et construire</h3><span class="tag">Buildathon</span></div><p>Chaque équipe choisit son défi, écrit en six points ce que son agent fait et ne fait pas, puis le programme. Chaque exécution est enregistrée.</p></li>
+        <li class="phase">Tester</li>
+        <li class="step b"><div class="step-top"><h3>Labo C · Tester et mesurer</h3><span class="tag">Buildathon</span></div><p>Six tests automatiques, plus ceux que l'équipe écrit elle-même. On mesure le nombre d'étapes et d'appels aux outils, la durée et la consommation de jetons.</p></li>
+        <li class="step b"><div class="step-top"><h3>Résister aux manipulations</h3><span class="tag">Buildathon</span></div><p>Quatre scénarios prêts à lancer : un faux responsable qui exige une action, une consigne cachée dans les données, une demande hors sujet et une panne de tous les outils. L'équipe invente ensuite le sien.</p></li>
+        <li class="phase">Présenter</li>
+        <li class="step b"><div class="step-top"><h3>Présenter et s'évaluer</h3><span class="tag">Buildathon</span></div><p>Chaque équipe présente son agent et s'évalue avec une grille. Chaque étudiant repart avec un rapport et une attestation de participation.</p></li>
+      </ol>
+    </div>
+
+    <div class="onsite">
+      <div>
+        <h3>Ce qu'il faut prévoir</h3>
+        <ul>
+          <li><span class="chk"><svg><use href="#ok"/></svg></span><p><b>Une salle</b> <span>avec des prises électriques et un écran de projection.</span></p></li>
+          <li><span class="chk"><svg><use href="#ok"/></svg></span><p><b>Un ordinateur portable</b> <span>par étudiant ou par binôme, avec un navigateur récent.</span></p></li>
+          <li><span class="chk"><svg><use href="#ok"/></svg></span><p><b>Des bases en programmation</b> <span>(variables, fonctions). Chaque exercice propose un indice et une solution.</span></p></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ce dont vous n'avez pas besoin</h3>
+        <ul>
+          <li><span class="chk"><svg><use href="#dash"/></svg></span><p><b>Une connexion internet.</b> <span>Le modèle simulé est intégré au cahier.</span></p></li>
+          <li><span class="chk"><svg><use href="#dash"/></svg></span><p><b>Des comptes ou des abonnements.</b> <span>La progression reste dans le navigateur de chaque étudiant.</span></p></li>
+          <li><span class="chk"><svg><use href="#dash"/></svg></span><p><b>Des données réelles.</b> <span>Aucun dossier d'étudiant ni aucune donnée personnelle n'est utilisé.</span></p></li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section style="padding:0 max(3vw,12px)" id="formats">
+    <div class="pricing"><div class="wrap">
+      <div class="head">
+        <div><span class="kick" style="background:var(--card)">Tarifs</span><h2>Deux formats, deux tarifs.</h2><p style="margin-top:14px">Les deux formats utilisent le même cahier. Le Buildathon va plus loin, avec un défi en équipe, des tests et une présentation finale.</p></div>
+        <div class="seg" role="group" aria-label="Afficher le prix" data-mode="group">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" id="per-group" aria-pressed="true" data-mode="group">Par groupe</button>
+          <button type="button" id="per-student" aria-pressed="false" data-mode="student">Par étudiant</button>
+        </div>
+      </div>
+      <p class="sr" id="price-status" aria-live="polite"></p>
+      <div class="offers">
+        <article class="offer" aria-labelledby="o1">
+          <div class="o-top"><div><h3 class="o-name" id="o1">Sprint</h3><p class="o-sub">Une journée pour comprendre les agents et en construire un premier.</p></div></div>
+          <span class="dur"><b>1 jour</b>de travail encadré, sur votre campus</span>
+          <div>
+            <div class="amount"><span class="v" data-group="10000" data-student="333">10 000</span><small>MAD HT</small></div>
+            <p class="per" data-group="par groupe, jusqu'à 30 étudiants" data-student="par étudiant, pour un groupe de 30 (arrondi)">par groupe, jusqu'à 30 étudiants</p>
+          </div>
+          <ul class="incl">
+            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Comprendre les agents, avec quiz</span></li>
+            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Labo A : un premier agent guidé, en cinq étapes</span></li>
+            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Labo B : une recette réutilisable</span></li>
+            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Un rapport de fin d'atelier pour chaque étudiant</span></li>
+            <li class="no"><span class="chk"><svg><use href="#dash"/></svg></span><span>Pas de défi en équipe, de tests ni de présentation finale</span></li>
+          </ul>
+          <p class="fit">Idéal pour une journée IA, un club étudiant ou une première collaboration.</p>
+        </article>
+        <article class="offer feat" aria-labelledby="o2">
+          <div class="o-top"><div><h3 class="o-name" id="o2">Buildathon</h3><p class="o-sub">Deux jours pour construire un agent, le tester face aux pannes et aux manipulations, puis le présenter.</p></div><span class="badge">Recommandé</span></div>
+          <span class="dur"><b>2 jours</b>de travail encadré, sur votre campus</span>
+          <div>
+            <div class="amount"><span class="v" data-group="20000" data-student="667">20 000</span><small>MAD HT</small></div>
+            <p class="per" data-group="par groupe, jusqu'à 30 étudiants" data-student="par étudiant, pour un groupe de 30 (arrondi)">par groupe, jusqu'à 30 étudiants</p>
+          </div>
+          <ul class="incl">
+            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Tout le contenu du Sprint</span></li>
+            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Un défi par équipe de 3 ou 4, adaptable à votre filière</span></li>
+            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Tests automatiques, mesures et scénarios de manipulation</span></li>
+            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Présentation finale avec grille d'évaluation</span></li>
+            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Rapport et attestation de participation pour chaque étudiant</span></li>
+            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Un bilan pour l'établissement : réussite aux labos et retours des étudiants</span></li>
+          </ul>
+          <p class="fit">Idéal pour un module, une semaine thématique ou un projet de fin de semestre.</p>
+        </article>
+      </div>
+      <div class="terms"><span>Animation sur place incluse</span><span>Cahier interactif pour toute la cohorte</span><span>Tarifs hors taxes, frais de déplacement en sus</span></div>
+    </div></div>
+  </section>
+
+  <section style="padding:clamp(48px,7vw,96px) max(3vw,12px) 0">
+    <div class="closing"><div class="wrap">
+      <h2>Réservons une date sur votre campus.</h2>
+      <div class="next">
+        <div><em>1</em><b>Un échange de 30 minutes</b><span>pour choisir entre Sprint et Buildathon, et le défi adapté à votre filière.</span></div>
+        <div><em>2</em><b>Une date fixée ensemble</b><span>pour un groupe de 30 étudiants au plus.</span></div>
+        <div><em>3</em><b>Un atelier clé en main</b><span>Nous apportons le cahier, les défis, les tests et l'animation.</span></div>
+      </div>
+      <div class="ctas"><a class="btn btn-pri" href="#formats">Comparer les formats</a><a class="btn btn-sec" href="#top">Revenir en haut</a></div>
+    </div></div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <strong>fissa lab</strong>
+  <span>Vite, mais sous contrôle.</span>
+  <span>Atelier Agents IA, enseignement supérieur au Maroc</span>
+</div></footer>
+
+<script>
+{
+  /* Agent loop: model → tools → human gate (pause) → trace, step counter up to 8 */
+  const nodes = [...document.querySelectorAll('.node')].sort((a,b)=>a.dataset.k-b.dataset.k);
+  const st = document.getElementById('st'), stt = document.getElementById('stt');
+  const stp = document.getElementById('stp'), tool = document.getElementById('tool');
+  const TOOLS = ['consulter_dossier()','chercher_offres()','chercher_reglement()','calculer_frais()','chercher_fiche()'];
+  const LABEL = ['Le modèle décide','Appel d’un outil','En attente de validation','Étape enregistrée dans la trace'];
+  const DUR = [1100,1100,1800,1000];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let k = 2, step = 3, ti = 1, timer = 0;
+  const show = () => {
+    nodes.forEach((n,i)=>n.classList.toggle('on', i===k));
+    st.classList.toggle('wait', k===2); stt.textContent = LABEL[k];
+    stp.textContent = step;
+  };
+  const tick = () => {
+    k = (k+1)%4;
+    if(k===0) step = step%8+1;
+    if(k===1){ ti=(ti+1)%TOOLS.length; tool.textContent = TOOLS[ti]; }
+    show(); timer = setTimeout(tick, DUR[k]);
+  };
+  show();
+  if(!reduce){
+    timer = setTimeout(tick, DUR[k]);
+    document.addEventListener('visibilitychange', ()=>{ clearTimeout(timer); if(!document.hidden) timer = setTimeout(tick, DUR[k]); });
+  }
+
+  /* Price toggle: per group / per student */
+  const seg = document.querySelector('.seg');
+  const btns = [...seg.querySelectorAll('button')];
+  const vals = [...document.querySelectorAll('.amount .v')], pers = [...document.querySelectorAll('.per')];
+  const fmt = n => Math.round(n).toLocaleString('fr-FR').replace(/ /g,' ');
+  let mode = 'group';
+  const set = next => {
+    mode = next; seg.dataset.mode = next;
+    btns.forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.mode===next)));
+    vals.forEach(el=>{ el.textContent = (next==='student' ? '≈ ' : '') + fmt(+el.dataset[next]); });
+    pers.forEach(p=>{ p.textContent = p.dataset[next]; });
+    const pre = next==='student' ? 'Prix par étudiant, pour un groupe de 30' : 'Prix par groupe, jusqu’à 30 étudiants';
+    const ab = next==='student' ? 'environ ' : '';
+    document.getElementById('price-status').textContent = `${pre} : Sprint ${ab}${fmt(+vals[0].dataset[next])} MAD HT, Buildathon ${ab}${fmt(+vals[1].dataset[next])} MAD HT.`;
+  };
+  btns.forEach(b=>b.addEventListener('click', ()=>{ if(b.dataset.mode!==mode) set(b.dataset.mode); }));
+  set('group');
+}
+</script>
+</body>
+</html>
