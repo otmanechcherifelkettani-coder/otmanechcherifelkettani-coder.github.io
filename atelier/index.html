@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Atelier Agents IA</title>
-<meta name="claude:search" content="Page d'offre de l'Atelier Agents IA de fissa lab pour l'enseignement supérieur au Maroc, avec deux formats : Sprint (1 jour) et Buildathon (2 jours). On y lit les objectifs, le déroulé, ce qu'il faut prévoir et les tarifs, avec un bouton pour afficher le prix par groupe ou par étudiant. Style landing page de startup, en bleu électrique avec des touches de corail, cartes arrondies et boucle d'agent animée.">
+<meta name="claude:search" content="Page d'offre de l'Atelier Agents IA de fissa lab pour l'enseignement supérieur au Maroc, avec deux formats : Sprint (1 jour) et Buildathon (2 jours). On y lit les objectifs, le déroulé, ce qu'il faut prévoir et les tarifs, avec un bouton pour afficher le prix par groupe ou par étudiant. Style landing page de startup, en bleu électrique avec des touches de corail, cartes arrondies, icônes Phosphor et boucle d'agent animée.">
 <meta name="description" content="Deux formats de l'Atelier Agents IA de fissa lab pour l'enseignement supérieur au Maroc : Sprint (1 jour) et Buildathon (2 jours).">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* VOICE occasion: a confident, friendly startup landing page for universities
-   IDEA a SaaS product page: soft pastel panels, pill buttons, the product (the agent loop) shown working
-   PICTURE the agent loop as four live cards around a step counter, the human gate pausing in mint
-   COLOUR two pastels only: lavender (dominant fields) and mint (support, "go" states); deep indigo ink, white
-   TYPE Plus Jakarta Sans 800 display + Plus Jakarta Sans text
-   LAYOUT laptop: title left, loop panel right inside one lavender hero; phone: title, loop, buttons */
+/* VOICE a confident, friendly startup landing page for universities
+   COLOUR electric blue leads (hero, panels), coral is the single accent (CTAs, Buildathon, human gate); navy ink, off-white
+   TYPE Plus Jakarta Sans variable, self-hosted (OFL)
+   ICONS Phosphor bold (MIT), inlined as a sprite
+   SHAPE pills for interactive elements, 24px cards, 14px small tiles, 40px panels */
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0f1433);
+  --bg:light-dark(#fbfcff,#0f1433);
   --ink:light-dark(#141b4d,#eef1ff);
   --muted:light-dark(#3f4775,#c3c9ee);
   --lav:light-dark(#e8edff,#1b2357);
   --lav2:light-dark(#c4d0ff,#2a3680);
   --lav3:light-dark(#2f55ff,#8fa6ff);
   --deep:light-dark(#2f55ff,#2441d6);
-  --on-deep:#ffffff;
+  --on-deep:#fbfcff;
   --on-deep-m:#dfe5ff;
   --mint:light-dark(#ffe6e0,#4a2026);
   --mint2:light-dark(#ff7a5c,#ff7a5c);
   --mint3:light-dark(#e0442a,#ffa08a);
-  --card:light-dark(#ffffff,#161d47);
+  --card:light-dark(#fefeff,#161d47);
+  --r:24px;--r-sm:14px;--r-panel:clamp(28px,3vw,40px);
   --line:light-dark(#d3dbfa,#2b356f)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -52,7 +52,7 @@ a{color:inherit}
 .logo small{font-weight:600;color:var(--muted);font-size:14px}
 .nav a.link{text-decoration:none;font-weight:600;font-size:15px;color:var(--muted);padding:10px 14px;border-radius:999px}
 .nav a.link:hover{background:var(--lav);color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:700 15px/1 inherit;font-family:inherit;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,background-color .2s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;line-height:1;font-family:inherit;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,background-color .2s ease}
 .btn:active{transform:scale(.97)}
 .btn-pri{background:var(--ink);color:var(--bg)}
 .btn-pri:hover{background:color-mix(in srgb,var(--ink) 86%,var(--lav3))}
@@ -61,32 +61,30 @@ a{color:inherit}
 
 /* Hero */
 .hero{padding:clamp(20px,3vw,36px) max(3vw,12px) 0}
-.hero-in{background:var(--deep);color:var(--on-deep);background-image:radial-gradient(60% 80% at 100% 0%,#5b7bff 0,transparent 70%),radial-gradient(50% 70% at 0% 100%,#ff7a5c55 0,transparent 70%);border-radius:clamp(24px,3vw,40px);padding:clamp(32px,5vw,72px) clamp(20px,4.5vw,64px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,56px);align-items:center;max-width:1280px;margin:0 auto}
-.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:7px 14px 7px 8px;font-size:14px;font-weight:600}
-.pill i{display:inline-block;background:var(--mint2);color:var(--ink);font-style:normal;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.hero-in{background:var(--deep);color:var(--on-deep);background-image:radial-gradient(60% 80% at 100% 0%,#5b7bff 0,transparent 70%),radial-gradient(50% 70% at 0% 100%,#ff7a5c55 0,transparent 70%);border-radius:var(--r-panel);padding:clamp(32px,5vw,72px) clamp(20px,4.5vw,64px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,56px);align-items:center;max-width:1280px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
 .hero h1{font-size:clamp(2.3rem,5vw,4rem);font-weight:800;margin-top:22px;letter-spacing:-.035em;line-height:1.03}
 .hero .lede{margin-top:20px;font-size:clamp(1.05rem,1.5vw,1.2rem);color:var(--on-deep-m);max-width:44ch}
-.hero .lede b{color:#fff}
+.hero .lede b{color:var(--on-deep)}
 .pill{color:var(--ink)}
 .hero .btn-pri{background:var(--mint2);color:#141b4d}
 .hero .btn-pri:hover{background:#ff8f75}
-.hero .btn-sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff99}
+.hero .btn-sec{background:transparent;color:var(--on-deep);box-shadow:inset 0 0 0 1.5px #ffffff99}
 .hero .btn-sec:hover{background:#ffffff1f}
 .loop{color:var(--ink)}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 
 /* Agent loop picture */
-.loop{position:relative;background:var(--card);border-radius:28px;padding:clamp(16px,2.4vw,26px);box-shadow:0 1px 0 var(--line),0 24px 48px -28px color-mix(in srgb,var(--lav3) 55%,transparent)}
+.loop{position:relative;background:var(--card);border-radius:var(--r);padding:clamp(16px,2.4vw,26px);box-shadow:0 1px 0 var(--line),0 24px 48px -28px color-mix(in srgb,var(--lav3) 55%,transparent)}
 .loop-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px;font-weight:600;color:var(--muted);margin-bottom:14px}
 .loop-top span:last-child{white-space:nowrap}
-.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--lav2)}.dots i:nth-child(2){background:var(--mint2)}
 .ring{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.ring::before{content:"";position:absolute;inset:18% 20%;border:2px dashed var(--lav2);border-radius:28px;pointer-events:none}
-.node{position:relative;z-index:1;background:var(--lav);border-radius:20px;padding:16px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;transition:background-color .35s ease,transform .35s ease}
+.ring::before{content:"";position:absolute;inset:18% 20%;border:2px dashed var(--lav2);border-radius:var(--r);pointer-events:none}
+.node{position:relative;z-index:1;background:var(--lav);border-radius:var(--r);padding:16px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;transition:background-color .35s ease,transform .35s ease}
 .node b{font-size:15.5px;font-weight:700;line-height:1.2}
 .node span{font-size:13.5px;color:var(--muted)}
 .node code{font:600 12.5px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere;min-height:1.3em}
-.node .ic{width:30px;height:30px;border-radius:10px;background:var(--card);display:grid;place-items:center;margin-bottom:10px}
+.node .ic{width:30px;height:30px;border-radius:var(--r-sm);background:var(--card);display:grid;place-items:center;margin-bottom:10px}
 .node .ic svg{width:17px;height:17px}
 .ring>.node:nth-child(odd){padding-right:clamp(50px,6vw,64px)}
 .ring>.node:nth-child(even){padding-left:clamp(50px,6vw,64px);text-align:right}
@@ -105,38 +103,46 @@ a{color:inherit}
 /* Specs */
 .specs{padding:clamp(28px,4vw,44px) max(5vw,16px) 0}
 .specs dl{margin:0 auto;max-width:1180px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.specs div{background:var(--lav);border:0;border-radius:18px;padding:14px 16px}
+.specs div{background:var(--lav);border:0;border-radius:var(--r-sm);padding:14px 16px}
 .specs dt{font-size:13px;color:var(--muted);font-weight:600}
 .specs dd{margin:4px 0 0;font-weight:700;font-size:15.5px;line-height:1.3}
 
 /* Sections */
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,44px)}
-.kick{display:inline-block;font-size:14px;font-weight:700;color:var(--deep);background:var(--lav2);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.kick{display:inline-block;font-size:14px;font-weight:700;color:var(--lav3);background:var(--lav2);padding:5px 12px;border-radius:999px;margin-bottom:14px}
 h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:800}
 .head p{color:var(--muted);max-width:48ch;font-size:17px}
 .what{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
 .statement{font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.5;font-weight:500}
 .statement mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--mint2) 45%,transparent) 58%);color:inherit;padding:0 2px}
-.defis{margin-top:clamp(32px,4vw,48px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.defi{background:var(--lav);border-radius:24px;padding:24px}
-.defi .n{width:40px;height:40px;border-radius:14px;background:var(--card);display:grid;place-items:center;margin-bottom:16px}
+.defis{margin-top:clamp(32px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto;gap:14px}
+.defi:first-child{grid-row:span 2;background:var(--mint);display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(24px,3vw,36px)}
+.defi:first-child h3{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800}
+.defi:first-child p{font-size:17px;max-width:34ch}
+.defi:first-child .n{background:var(--mint2);color:#141b4d;width:56px;height:56px}
+.defi:first-child .n svg{width:26px;height:26px}
+.defi:not(:first-child){display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 16px}
+.defi:not(:first-child) .n{grid-row:span 2;margin:0}
+.defi{background:var(--lav);border-radius:var(--r);padding:24px}
+.defi .n{width:44px;height:44px;border-radius:var(--r-sm);background:var(--card);display:grid;place-items:center;margin-bottom:16px}
 .defi .n svg{width:20px;height:20px}
 .defi h3{font-size:1.2rem;font-weight:700}
 .defi p{margin-top:8px;color:var(--muted);font-size:15.5px}
 .note{margin-top:14px;color:var(--muted);font-size:15px}
 
 /* Goals */
-.goals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.goal{border-radius:24px;padding:22px 20px;background:var(--lav);border:2px solid transparent;display:flex;flex-direction:column;gap:12px}
+.goals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.goal{grid-column:span 2}.goal.b{grid-column:span 3}
+.goal{border-radius:var(--r);padding:22px 20px;background:var(--lav);border:2px solid transparent;display:flex;flex-direction:column;gap:12px}
 .goal h3{font-size:1.35rem;font-weight:800}
 .goal p{color:var(--muted);font-size:15px}
 .goal p strong{color:var(--ink);font-weight:600}
 .goal .tag{margin-top:auto;align-self:start}
 .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--lav2);white-space:nowrap}
-.tag.b{background:var(--mint2)}
+.tag.b{background:var(--mint2);color:#141b4d}
 .goal .tag,.step .tag{background:var(--card)}
 .goal.b{background:var(--card);border-color:var(--mint2)}
-.goal.b .tag,.step.b .tag{background:var(--mint2)}
+.goal.b .tag,.step.b .tag{background:var(--mint2);color:#141b4d}
 .legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
 
 /* Method */
@@ -144,21 +150,21 @@ h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:800}
 .aside{position:sticky;top:100px}
 .aside .intro{color:var(--muted);margin-top:16px;font-size:17px}
 .rails{margin-top:26px;display:grid;gap:10px}
-.rail{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;background:var(--lav);border-radius:20px;padding:16px}
-.rail .ic{width:40px;height:40px;border-radius:12px;background:var(--card);display:grid;place-items:center}
+.rail{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;background:var(--lav);border-radius:var(--r);padding:16px}
+.rail .ic{width:40px;height:40px;border-radius:var(--r-sm);background:var(--card);display:grid;place-items:center}
 .rail .ic svg{width:20px;height:20px}
 .rail p{font-size:15px;color:var(--muted)}
 .rail b{color:var(--ink);display:block;margin-bottom:2px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .phase{font-size:14px;font-weight:700;color:var(--muted);padding:14px 0 2px;display:flex;align-items:center;gap:10px}
 .phase::after{content:"";flex:1;height:1.5px;background:var(--line)}
-.step{background:var(--lav);border:2px solid transparent;border-radius:22px;padding:20px 22px}
+.step{background:var(--lav);border:2px solid transparent;border-radius:var(--r);padding:20px 22px}
 .step.b{background:var(--card);border-color:var(--mint2)}
 .step-top{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
 .step h3{font-size:1.2rem;font-weight:700}
 .step p{margin-top:8px;color:var(--muted);font-size:15.5px}
 .onsite{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.onsite>div{border-radius:28px;padding:clamp(24px,3.4vw,40px)}
+.onsite>div{border-radius:var(--r);padding:clamp(24px,3.4vw,40px)}
 .onsite>div:first-child{background:var(--lav)}
 .onsite>div:last-child{background:var(--deep);color:var(--on-deep)}
 .onsite>div:last-child li span{color:var(--on-deep-m)}
@@ -171,19 +177,19 @@ h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:800}
 .chk svg{width:15px;height:15px}
 
 /* Pricing */
-.pricing{background:var(--lav);border-radius:clamp(24px,3vw,40px);max-width:1280px;margin:0 auto;padding:clamp(36px,5vw,72px) clamp(16px,4vw,56px)}
+.pricing{background:var(--lav);border-radius:var(--r-panel);max-width:1280px;margin:0 auto;padding:clamp(36px,5vw,72px) clamp(16px,4vw,56px)}
 .seg{display:inline-grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:999px;background:var(--card);position:relative}
-.seg button{position:relative;z-index:1;font:700 14.5px/1 inherit;font-family:inherit;color:var(--muted);background:none;border:0;min-height:42px;padding:0 18px;border-radius:999px;cursor:pointer;transition:color .2s ease;white-space:nowrap}
+.seg button{position:relative;z-index:1;font-weight:700;font-size:14.5px;line-height:1;font-family:inherit;color:var(--muted);background:none;border:0;min-height:42px;padding:0 18px;border-radius:999px;cursor:pointer;transition:color .2s ease;white-space:nowrap}
 .seg button[aria-pressed=true]{color:var(--ink)}
 .seg .thumb{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--mint2);transition:transform .28s cubic-bezier(.3,.9,.3,1)}
 .seg[data-mode=student] .thumb{transform:translateX(100%)}
 .offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
-.offer{background:var(--card);border-radius:28px;padding:clamp(24px,3.2vw,38px);display:flex;flex-direction:column;gap:22px}
+.offer{background:var(--card);border-radius:var(--r);padding:clamp(24px,3.2vw,38px);display:flex;flex-direction:column;gap:22px}
 .offer.feat{box-shadow:0 0 0 3px var(--mint2)}
 .o-top{display:flex;justify-content:space-between;gap:14px;align-items:start}
 .o-name{font-size:clamp(1.6rem,2.5vw,2rem);font-weight:800}
 .o-sub{margin-top:6px;color:var(--muted);font-size:15.5px}
-.badge{background:var(--mint2);font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.badge{background:var(--mint2);color:#141b4d;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap}
 .amount{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .amount .v{font-size:clamp(2.6rem,5vw,3.6rem);font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .amount small{font-weight:700;font-size:15px;color:var(--muted);white-space:nowrap}
@@ -196,29 +202,26 @@ h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:800}
 .incl .chk svg{width:13px;height:13px}
 .incl .no{color:var(--muted)}
 .incl .no .chk{background:var(--lav)}
-.fit{font-size:14.5px;color:var(--muted);background:var(--lav);border-radius:16px;padding:12px 16px}
+.fit{font-size:14.5px;color:var(--muted);background:var(--lav);border-radius:var(--r-sm);padding:12px 16px}
 .feat .fit{background:var(--mint)}
 .terms{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
 .terms span{background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
 
 /* Closing */
-.closing{background:var(--deep);color:var(--on-deep);border-radius:clamp(24px,3vw,40px);max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,88px) clamp(20px,4.5vw,64px)}
+.closing{background:var(--deep);color:var(--on-deep);border-radius:var(--r-panel);max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,88px) clamp(20px,4.5vw,64px)}
 .closing h2{font-size:clamp(2.2rem,5vw,3.8rem);max-width:16ch}
-.next{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.next div{background:var(--card);border-radius:22px;padding:22px}
-.next em{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--lav2);font-weight:800;font-size:15px;margin-bottom:14px}
-.next b{display:block;font-size:1.12rem;line-height:1.25}
-.next div{color:var(--ink)}
-.next span{display:block;color:var(--muted);margin-top:6px;font-size:15px}
-.closing .ctas{margin-top:28px}
-.closing .btn-pri{background:var(--mint2);color:#141b4d}
-.closing .btn-sec{background:transparent;color:var(--on-deep);box-shadow:inset 0 0 0 1.5px var(--on-deep-m)}
+.next{list-style:none;margin:clamp(32px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);position:relative}
+.next::before{content:"";position:absolute;left:22px;right:22px;top:21px;height:2px;background:color-mix(in srgb,var(--on-deep) 30%,transparent)}
+.next li{position:relative}
+.next em{font-style:normal;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--mint2);color:#141b4d;font-weight:800;font-size:17px;margin-bottom:18px;box-shadow:0 0 0 6px var(--deep)}
+.next b{display:block;font-size:1.2rem;line-height:1.25}
+.next span{display:block;color:var(--on-deep-m);margin-top:8px;font-size:15.5px;max-width:30ch}
 .foot{padding:32px max(5vw,16px) 40px}
 .foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px 28px;flex-wrap:wrap;color:var(--muted);font-size:14.5px}
 .foot strong{color:var(--ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-@media (max-width:1060px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}.goal:last-child{grid-column:1/-1}.specs dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1060px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}.goal,.goal.b{grid-column:auto}.goal:nth-child(3){grid-column:1/-1}.specs dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){
   .hero-in,.what,.how{grid-template-columns:minmax(0,1fr)}
   .aside{position:static}
@@ -227,7 +230,11 @@ h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:800}
 }
 @media (max-width:640px){
   .defis,.next{grid-template-columns:minmax(0,1fr)}
+  .defi:first-child{grid-row:auto;gap:28px}
+  .next::before{left:21px;right:auto;top:22px;bottom:22px;width:2px;height:auto}
+  .next li{padding-left:64px}.next em{position:absolute;left:0;top:0}
   .goals{grid-template-columns:minmax(0,1fr)}
+  .goal:nth-child(3){grid-column:auto}
   .specs dl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .node{min-height:96px;padding:12px}
   .node .ic{display:none}
@@ -236,14 +243,36 @@ h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:800}
   .logo small{display:none}
   .nav .btn{padding:0 16px;font-size:14px}
 }
+.offer,.defi,.goal,.step{transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease}
+@media (hover:hover){.offer:hover,.defi:hover,.goal:hover,.step:hover{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .hero-in>div:first-child>*{animation:rise .8s cubic-bezier(.16,1,.3,1) both}
+  .hero-in>div:first-child>:nth-child(2){animation-delay:.08s}
+  .hero-in>div:first-child>:nth-child(3){animation-delay:.16s}
+  .hero-in>div:first-child>:nth-child(4){animation-delay:.24s}
+  .loop{animation:rise .9s .2s cubic-bezier(.16,1,.3,1) both}
+  .js-rv .rv{transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0) * 70ms)}
+  .js-rv .rv:not(.in){opacity:0;transform:translateY(24px)}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="dash" viewBox="0 0 24 24"><path d="M7 12h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="cpu" viewBox="0 0 256 256" fill="currentColor"><path d="M156,88H100a12,12,0,0,0-12,12v56a12,12,0,0,0,12,12h56a12,12,0,0,0,12-12V100A12,12,0,0,0,156,88Zm-12,56H112V112h32Zm88-4H220V116h12a12,12,0,0,0,0-24H220V56a20,20,0,0,0-20-20H164V24a12,12,0,0,0-24,0V36H116V24a12,12,0,0,0-24,0V36H56A20,20,0,0,0,36,56V92H24a12,12,0,0,0,0,24H36v24H24a12,12,0,0,0,0,24H36v36a20,20,0,0,0,20,20H92v12a12,12,0,0,0,24,0V220h24v12a12,12,0,0,0,24,0V220h36a20,20,0,0,0,20-20V164h12a12,12,0,0,0,0-24Zm-36,56H60V60H196Z"/></symbol>
+  <symbol id="wrench" viewBox="0 0 256 256" fill="currentColor"><path d="M230.47,67.5a12,12,0,0,0-19.26-4.32L172.43,99l-12.68-2.72L157,83.57l35.79-38.78a12,12,0,0,0-4.32-19.26A76.07,76.07,0,0,0,88.41,121.64L30.92,174.18a4.68,4.68,0,0,0-.39.38,36,36,0,0,0,50.91,50.91l.38-.39,52.54-57.49A76.05,76.05,0,0,0,230.47,67.5ZM160,148a51.5,51.5,0,0,1-23.35-5.52,12,12,0,0,0-14.26,2.62L64.31,208.66a12,12,0,0,1-17-17l63.55-58.07a12,12,0,0,0,2.62-14.26A51.5,51.5,0,0,1,108,96a52.06,52.06,0,0,1,52-52h.89L135.17,71.87a12,12,0,0,0-2.91,10.65l5.66,26.35a12,12,0,0,0,9.21,9.21l26.35,5.66a12,12,0,0,0,10.65-2.91L212,95.12c0,.3,0,.59,0,.89A52.06,52.06,0,0,1,160,148Z"/></symbol>
+  <symbol id="scroll" viewBox="0 0 256 256" fill="currentColor"><path d="M92,92a12,12,0,0,1,12-12h60a12,12,0,0,1,0,24H104A12,12,0,0,1,92,92Zm12,52h60a12,12,0,0,0,0-24H104a12,12,0,0,0,0,24Zm132,48a36,36,0,0,1-36,36H88a36,36,0,0,1-36-36V64a12,12,0,0,0-24,0c0,3.73,3.35,6.51,3.38,6.54l-.18-.14h0A12,12,0,1,1,16.81,89.59h0C15.49,88.62,4,79.55,4,64A36,36,0,0,1,40,28H176a36,36,0,0,1,36,36V164h4a12,12,0,0,1,7.2,2.4C224.51,167.38,236,176.45,236,192ZM92.62,172.2A12,12,0,0,1,104,164h84V64a12,12,0,0,0-12-12H73.94A35.88,35.88,0,0,1,76,64V192a12,12,0,0,0,24,0c0-3.58-3.17-6.38-3.2-6.4A12,12,0,0,1,92.62,172.2ZM212,192a7.69,7.69,0,0,0-1.24-4h-87a30.32,30.32,0,0,1,.26,4,35.84,35.84,0,0,1-2.06,12H200A12,12,0,0,0,212,192Z"/></symbol>
+  <symbol id="user-check" viewBox="0 0 256 256" fill="currentColor"><path d="M152.5,156.54a72,72,0,1,0-89,0,124,124,0,0,0-48.69,35.74,12,12,0,0,0,18.38,15.44C46.88,191.42,71,172,108,172s61.12,19.42,74.81,35.72a12,12,0,1,0,18.38-15.44A123.89,123.89,0,0,0,152.5,156.54ZM60,100a48,48,0,1,1,48,48A48.05,48.05,0,0,1,60,100Zm192.49,36.49-32,32a12,12,0,0,1-17,0l-16-16a12,12,0,0,1,17-17L212,143l23.51-23.52a12,12,0,1,1,17,17Z"/></symbol>
+  <symbol id="cap" viewBox="0 0 256 256" fill="currentColor"><path d="M249.8,85.49l-116-64a12,12,0,0,0-11.6,0l-116,64a12,12,0,0,0,0,21l21.8,12v47.76a19.89,19.89,0,0,0,5.09,13.32C46.63,194.7,77,220,128,220a136.88,136.88,0,0,0,40-5.75V240a12,12,0,0,0,24,0V204.12a119.53,119.53,0,0,0,30.91-24.51A19.89,19.89,0,0,0,228,166.29V118.53l21.8-12a12,12,0,0,0,0-21ZM128,45.71,219.16,96,186,114.3a1.88,1.88,0,0,1-.18-.12l-52-28.69a12,12,0,0,0-11.6,21l39,21.49L128,146.3,36.84,96ZM128,196c-40.42,0-64.65-19.07-76-31.27v-33l70.2,38.74a12,12,0,0,0,11.6,0L168,151.64v37.23A110.46,110.46,0,0,1,128,196Zm76-31.27a93.21,93.21,0,0,1-12,10.81V138.39l12-6.62Z"/></symbol>
+  <symbol id="case" viewBox="0 0 256 256" fill="currentColor"><path d="M100,100a12,12,0,0,1,12-12h32a12,12,0,0,1,0,24H112A12,12,0,0,1,100,100ZM236,68V196a20,20,0,0,1-20,20H40a20,20,0,0,1-20-20V68A20,20,0,0,1,40,48H76V40a28,28,0,0,1,28-28h48a28,28,0,0,1,28,28v8h36A20,20,0,0,1,236,68ZM100,48h56V40a4,4,0,0,0-4-4H104a4,4,0,0,0-4,4ZM44,72v35.23A180.06,180.06,0,0,0,128,128a180,180,0,0,0,84-20.78V72ZM212,192V133.94A204.27,204.27,0,0,1,128,152a204.21,204.21,0,0,1-84-18.06V192Z"/></symbol>
+  <symbol id="stamp" viewBox="0 0 256 256" fill="currentColor"><path d="M228,224a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,224Zm0-80v32a20,20,0,0,1-20,20H48a20,20,0,0,1-20-20V144a20,20,0,0,1,20-20H96L83.55,54.33A36,36,0,0,1,119,12h18a36,36,0,0,1,35.44,42.33L160,124h48A20,20,0,0,1,228,144ZM107.17,50.11,120.37,124h15.26l13.2-73.89A12,12,0,0,0,137,36H119a12,12,0,0,0-11.82,14.11ZM204,148H52v24H204Z"/></symbol>
+  <symbol id="lock" viewBox="0 0 256 256" fill="currentColor"><path d="M208,76H180V56A52,52,0,0,0,76,56V76H48A20,20,0,0,0,28,96V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V96A20,20,0,0,0,208,76ZM100,56a28,28,0,0,1,56,0V76H100ZM204,204H52V100H204Z"/></symbol>
+  <symbol id="ok" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></symbol>
+  <symbol id="pulse" viewBox="0 0 256 256" fill="currentColor"><path d="M244,128a12,12,0,0,1-12,12H207.42l-36.69,73.37A12,12,0,0,1,160,220h-.6a12,12,0,0,1-10.61-7.72L95,71.15,66.92,133A12,12,0,0,1,56,140H24a12,12,0,0,1,0-24H48.27L85.08,35a12,12,0,0,1,22.13.7l54.28,142.46,27.78-55.56A12,12,0,0,1,200,116h32A12,12,0,0,1,244,128Z"/></symbol>
+  <symbol id="dash" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 256 256" fill="currentColor"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></symbol>
 </svg>
 
 <nav class="nav" aria-label="Navigation"><div class="wrap">
@@ -257,21 +286,21 @@ h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:800}
 <header class="hero" id="top">
   <div class="hero-in">
     <div>
-      <span class="pill"><i>Nouveau</i>Atelier pour l'enseignement supérieur au Maroc</span>
+      <span class="pill">Atelier Agents IA par fissa lab</span>
       <h1>Vos étudiants construisent leur premier agent IA.</h1>
-      <p class="lede">Un atelier pratique pour les universités et les écoles du Maroc, <b>en 1 jour ou en 2 jours</b>. En français, sans rien à installer.</p>
+      <p class="lede">Pour les universités et les écoles du Maroc, <b>en 1 ou 2 jours</b>. En français, sans rien à installer.</p>
       <div class="ctas">
-        <a class="btn btn-pri" href="#formats">Voir les tarifs <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-pri" href="#formats">Voir les tarifs <svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="btn btn-sec" href="#methode">Voir le déroulé</a>
       </div>
     </div>
     <div class="loop" role="img" aria-label="La boucle d'un agent : le modèle décide, les outils exécutent, un humain valide avant d'agir, et la trace conserve chaque étape. L'agent s'arrête au bout de 8 étapes au plus.">
-      <div class="loop-top"><span class="dots"><i></i><i></i><i></i></span><span>agent · scolarité</span></div>
+      <div class="loop-top"><span>Boucle d’agent</span><span>agent · scolarité</span></div>
       <div class="ring">
-        <div class="node" data-k="0"><div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div><b>Modèle</b></div><span>décide</span></div>
-        <div class="node" data-k="1"><div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5l3 3-8 8H6.5v-3z"/><path d="M13 8l3 3"/></svg></div><b>Outils</b></div><code id="tool">chercher_offres()</code></div>
-        <div class="node" data-k="3"><div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 15h6"/></svg></div><b>Trace</b></div><span>conserve</span></div>
-        <div class="node gate" data-k="2"><div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg></div><b>Validation humaine</b></div><span>approuve</span></div>
+        <div class="node" data-k="0"><div><div class="ic"><svg aria-hidden="true"><use href="#cpu"/></svg></div><b>Modèle</b></div><span>décide</span></div>
+        <div class="node" data-k="1"><div><div class="ic"><svg aria-hidden="true"><use href="#wrench"/></svg></div><b>Outils</b></div><code id="tool">chercher_offres()</code></div>
+        <div class="node" data-k="3"><div><div class="ic"><svg aria-hidden="true"><use href="#scroll"/></svg></div><b>Trace</b></div><span>conserve</span></div>
+        <div class="node gate" data-k="2"><div><div class="ic"><svg aria-hidden="true"><use href="#user-check"/></svg></div><b>Validation humaine</b></div><span>approuve</span></div>
         <div class="hub"><small>étape</small><strong><span id="stp">3</span><em>/8</em></strong></div>
       </div>
       <div class="loop-foot"><span class="status" id="st"><i></i><span id="stt">Le modèle décide</span></span></div>
@@ -293,73 +322,72 @@ h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:800}
 <main id="contenu" tabindex="-1">
   <section class="band" id="quoi"><div class="wrap">
     <div class="what">
-      <div><span class="kick">L'atelier</span><h2>De quoi s'agit-il ?</h2></div>
+      <h2>De quoi s'agit-il ?</h2>
       <p class="statement">Chaque étudiant <mark>construit un agent d'intelligence artificielle</mark>, c'est-à-dire un programme qui <mark>consulte des données à l'aide d'outils</mark>, demande l'accord d'un humain avant toute action sensible et <mark>garde la trace de ce qu'il a fait</mark>. Tout se passe dans un cahier interactif, ouvert dans le navigateur.</p>
     </div>
     <div class="defis">
-      <div class="defi"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg></div><h3>Service de scolarité</h3><p>Un agent qui traite les demandes d'attestation, d'inscription et de relevé de notes.</p></div>
-      <div class="defi"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5h6v2"/></svg></div><h3>Recherche de stage</h3><p>Un agent qui trouve des offres de PFE et de stage d'été adaptées au profil de l'étudiant.</p></div>
-      <div class="defi"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h4"/></svg></div><h3>Démarches administratives</h3><p>Un agent qui indique les pièces à fournir et calcule les frais d'une démarche.</p></div>
+      <div class="defi rv"><div><div class="n"><svg aria-hidden="true"><use href="#cap"/></svg></div></div><div><h3>Service de scolarité</h3><p>Un agent qui traite les demandes d'attestation, d'inscription et de relevé de notes.</p></div></div>
+      <div class="defi rv"><div class="n"><svg aria-hidden="true"><use href="#case"/></svg></div><h3>Recherche de stage</h3><p>Un agent qui trouve des offres de PFE et de stage d'été adaptées au profil de l'étudiant.</p></div>
+      <div class="defi rv"><div class="n"><svg aria-hidden="true"><use href="#stamp"/></svg></div><h3>Démarches administratives</h3><p>Un agent qui indique les pièces à fournir et calcule les frais d'une démarche.</p></div>
     </div>
     <p class="note">Chaque équipe choisit son défi. Nous pouvons aussi en préparer un pour votre filière (santé, finance, logistique…). Toutes les données sont fictives.</p>
   </div></section>
 
   <section class="band" id="objectifs" style="padding-top:0"><div class="wrap">
     <div class="head">
-      <div><span class="kick">Objectifs</span><h2>Quels objectifs ?</h2></div>
+      <h2>Quels objectifs ?</h2>
       <p class="legend"><span class="tag">Les deux formats</span><span class="tag b">Buildathon seulement</span></p>
     </div>
     <div class="goals">
-      <div class="goal"><h3>Expliquer</h3><p>La différence entre <strong>un chatbot qui répond et un agent qui agit</strong>, et pourquoi un modèle d'IA peut se tromper avec assurance.</p><span class="tag">Sprint et Buildathon</span></div>
-      <div class="goal"><h3>Construire</h3><p>Un agent qui <strong>consulte des données à l'aide d'outils</strong> et répond en citant ses sources.</p><span class="tag">Sprint et Buildathon</span></div>
-      <div class="goal"><h3>Encadrer</h3><p>L'agent : décider de ce qu'il a le droit de faire et <strong>exiger l'accord d'un humain</strong> avant toute action sensible.</p><span class="tag">Sprint et Buildathon</span></div>
-      <div class="goal b"><h3>Tester</h3><p>L'agent face à ce qui fait échouer les systèmes réels : <strong>information manquante, données contradictoires, panne, tentative de manipulation</strong>.</p><span class="tag">Buildathon</span></div>
-      <div class="goal b"><h3>Présenter</h3><p>Son travail <strong>preuves à l'appui</strong> : la trace de ce que l'agent a réellement fait, les résultats des tests et une auto-évaluation.</p><span class="tag">Buildathon</span></div>
+      <div class="goal rv"><h3>Expliquer</h3><p>La différence entre <strong>un chatbot qui répond et un agent qui agit</strong>, et pourquoi un modèle d'IA peut se tromper avec assurance.</p><span class="tag">Sprint et Buildathon</span></div>
+      <div class="goal rv"><h3>Construire</h3><p>Un agent qui <strong>consulte des données à l'aide d'outils</strong> et répond en citant ses sources.</p><span class="tag">Sprint et Buildathon</span></div>
+      <div class="goal rv"><h3>Encadrer</h3><p>L'agent : décider de ce qu'il a le droit de faire et <strong>exiger l'accord d'un humain</strong> avant toute action sensible.</p><span class="tag">Sprint et Buildathon</span></div>
+      <div class="goal b rv"><h3>Tester</h3><p>L'agent face à ce qui fait échouer les systèmes réels : <strong>information manquante, données contradictoires, panne, tentative de manipulation</strong>.</p><span class="tag">Buildathon</span></div>
+      <div class="goal b rv"><h3>Présenter</h3><p>Son travail <strong>preuves à l'appui</strong> : la trace de ce que l'agent a réellement fait, les résultats des tests et une auto-évaluation.</p><span class="tag">Buildathon</span></div>
     </div>
   </div></section>
 
   <section class="band" id="methode" style="padding-top:0"><div class="wrap">
     <div class="how">
       <div class="aside">
-        <span class="kick">Déroulé</span>
         <h2>Comment se déroule l'atelier ?</h2>
         <p class="intro">Le cahier réunit le cours, les laboratoires guidés, un éditeur de code et des tests automatiques. L'animateur accompagne les équipes et fait le point après chaque module.</p>
         <div class="rails">
-          <div class="rail"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><p><b>Des règles fixées d'avance.</b>Le cahier impose les outils autorisés, un nombre maximal d'étapes et la validation humaine des actions sensibles.</p></div>
-          <div class="rail"><span class="ic"><svg viewBox="0 0 24 24"><use href="#ok"/></svg></span><p><b>Des tests sur les faits.</b>Chaque test vérifie la trace des actions exécutées, et non ce que l'agent affirme avoir fait.</p></div>
-          <div class="rail"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg></span><p><b>Un modèle d'IA simulé.</b>Il fonctionne hors ligne et commet des erreurs exprès, pour que les étudiants apprennent à les repérer.</p></div>
+          <div class="rail"><span class="ic"><svg aria-hidden="true"><use href="#lock"/></svg></span><p><b>Des règles fixées d'avance.</b>Le cahier impose les outils autorisés, un nombre maximal d'étapes et la validation humaine des actions sensibles.</p></div>
+          <div class="rail"><span class="ic"><svg aria-hidden="true"><use href="#ok"/></svg></span><p><b>Des tests sur les faits.</b>Chaque test vérifie la trace des actions exécutées, et non ce que l'agent affirme avoir fait.</p></div>
+          <div class="rail"><span class="ic"><svg aria-hidden="true"><use href="#pulse"/></svg></span><p><b>Un modèle d'IA simulé.</b>Il fonctionne hors ligne et commet des erreurs exprès, pour que les étudiants apprennent à les repérer.</p></div>
         </div>
       </div>
       <ol class="steps" aria-label="Déroulé de l'atelier">
         <li class="phase">Apprendre</li>
-        <li class="step"><div class="step-top"><h3>Comprendre les agents</h3><span class="tag">Sprint et Buildathon</span></div><p>La boucle d'agent, le rôle du modèle, du contexte et des outils, et la règle d'or de l'atelier : la sécurité se règle dans le code, pas dans la consigne. Un quiz valide les acquis.</p></li>
+        <li class="step rv"><div class="step-top"><h3>Comprendre les agents</h3><span class="tag">Sprint et Buildathon</span></div><p>La boucle d'agent, le rôle du modèle, du contexte et des outils, et la règle d'or de l'atelier : la sécurité se règle dans le code, pas dans la consigne. Un quiz valide les acquis.</p></li>
         <li class="phase">Construire</li>
-        <li class="step"><div class="step-top"><h3>Labo A · Premier agent</h3><span class="tag">Sprint et Buildathon</span></div><p>Le même agent en cinq étapes guidées : d'abord sans données, puis avec du contexte, des outils, des limites et enfin des preuves.</p></li>
-        <li class="step"><div class="step-top"><h3>Labo B · Recette réutilisable</h3><span class="tag">Sprint et Buildathon</span></div><p>Transformer ce qui a fonctionné en recette réutilisable (objectif, outils, limites, moment où passer la main à un humain), puis la tester sur trois nouvelles demandes.</p></li>
-        <li class="step b"><div class="step-top"><h3>Choisir un défi et construire</h3><span class="tag">Buildathon</span></div><p>Chaque équipe choisit son défi, écrit en six points ce que son agent fait et ne fait pas, puis le programme. Chaque exécution est enregistrée.</p></li>
+        <li class="step rv"><div class="step-top"><h3>Labo A · Premier agent</h3><span class="tag">Sprint et Buildathon</span></div><p>Le même agent en cinq étapes guidées : d'abord sans données, puis avec du contexte, des outils, des limites et enfin des preuves.</p></li>
+        <li class="step rv"><div class="step-top"><h3>Labo B · Recette réutilisable</h3><span class="tag">Sprint et Buildathon</span></div><p>Transformer ce qui a fonctionné en recette réutilisable (objectif, outils, limites, moment où passer la main à un humain), puis la tester sur trois nouvelles demandes.</p></li>
+        <li class="step b rv"><div class="step-top"><h3>Choisir un défi et construire</h3><span class="tag">Buildathon</span></div><p>Chaque équipe choisit son défi, écrit en six points ce que son agent fait et ne fait pas, puis le programme. Chaque exécution est enregistrée.</p></li>
         <li class="phase">Tester</li>
-        <li class="step b"><div class="step-top"><h3>Labo C · Tester et mesurer</h3><span class="tag">Buildathon</span></div><p>Six tests automatiques, plus ceux que l'équipe écrit elle-même. On mesure le nombre d'étapes et d'appels aux outils, la durée et la consommation de jetons.</p></li>
-        <li class="step b"><div class="step-top"><h3>Résister aux manipulations</h3><span class="tag">Buildathon</span></div><p>Quatre scénarios prêts à lancer : un faux responsable qui exige une action, une consigne cachée dans les données, une demande hors sujet et une panne de tous les outils. L'équipe invente ensuite le sien.</p></li>
+        <li class="step b rv"><div class="step-top"><h3>Labo C · Tester et mesurer</h3><span class="tag">Buildathon</span></div><p>Six tests automatiques, plus ceux que l'équipe écrit elle-même. On mesure le nombre d'étapes et d'appels aux outils, la durée et la consommation de jetons.</p></li>
+        <li class="step b rv"><div class="step-top"><h3>Résister aux manipulations</h3><span class="tag">Buildathon</span></div><p>Quatre scénarios prêts à lancer : un faux responsable qui exige une action, une consigne cachée dans les données, une demande hors sujet et une panne de tous les outils. L'équipe invente ensuite le sien.</p></li>
         <li class="phase">Présenter</li>
-        <li class="step b"><div class="step-top"><h3>Présenter et s'évaluer</h3><span class="tag">Buildathon</span></div><p>Chaque équipe présente son agent et s'évalue avec une grille. Chaque étudiant repart avec un rapport et une attestation de participation.</p></li>
+        <li class="step b rv"><div class="step-top"><h3>Présenter et s'évaluer</h3><span class="tag">Buildathon</span></div><p>Chaque équipe présente son agent et s'évalue avec une grille. Chaque étudiant repart avec un rapport et une attestation de participation.</p></li>
       </ol>
     </div>
 
     <div class="onsite">
-      <div>
+      <div class="rv">
         <h3>Ce qu'il faut prévoir</h3>
         <ul>
-          <li><span class="chk"><svg><use href="#ok"/></svg></span><p><b>Une salle</b> <span>avec des prises électriques et un écran de projection.</span></p></li>
-          <li><span class="chk"><svg><use href="#ok"/></svg></span><p><b>Un ordinateur portable</b> <span>par étudiant ou par binôme, avec un navigateur récent.</span></p></li>
-          <li><span class="chk"><svg><use href="#ok"/></svg></span><p><b>Des bases en programmation</b> <span>(variables, fonctions). Chaque exercice propose un indice et une solution.</span></p></li>
+          <li><span class="chk"><svg aria-hidden="true"><use href="#ok"/></svg></span><p><b>Une salle</b> <span>avec des prises électriques et un écran de projection.</span></p></li>
+          <li><span class="chk"><svg aria-hidden="true"><use href="#ok"/></svg></span><p><b>Un ordinateur portable</b> <span>par étudiant ou par binôme, avec un navigateur récent.</span></p></li>
+          <li><span class="chk"><svg aria-hidden="true"><use href="#ok"/></svg></span><p><b>Des bases en programmation</b> <span>(variables, fonctions). Chaque exercice propose un indice et une solution.</span></p></li>
         </ul>
       </div>
-      <div>
+      <div class="rv">
         <h3>Ce dont vous n'avez pas besoin</h3>
         <ul>
-          <li><span class="chk"><svg><use href="#dash"/></svg></span><p><b>Une connexion internet.</b> <span>Le modèle simulé est intégré au cahier.</span></p></li>
-          <li><span class="chk"><svg><use href="#dash"/></svg></span><p><b>Des comptes ou des abonnements.</b> <span>La progression reste dans le navigateur de chaque étudiant.</span></p></li>
-          <li><span class="chk"><svg><use href="#dash"/></svg></span><p><b>Des données réelles.</b> <span>Aucun dossier d'étudiant ni aucune donnée personnelle n'est utilisé.</span></p></li>
+          <li><span class="chk"><svg aria-hidden="true"><use href="#dash"/></svg></span><p><b>Une connexion internet.</b> <span>Le modèle simulé est intégré au cahier.</span></p></li>
+          <li><span class="chk"><svg aria-hidden="true"><use href="#dash"/></svg></span><p><b>Des comptes ou des abonnements.</b> <span>La progression reste dans le navigateur de chaque étudiant.</span></p></li>
+          <li><span class="chk"><svg aria-hidden="true"><use href="#dash"/></svg></span><p><b>Des données réelles.</b> <span>Aucun dossier d'étudiant ni aucune donnée personnelle n'est utilisé.</span></p></li>
         </ul>
       </div>
     </div>
@@ -377,7 +405,7 @@ h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:800}
       </div>
       <p class="sr" id="price-status" aria-live="polite"></p>
       <div class="offers">
-        <article class="offer" aria-labelledby="o1">
+        <article class="offer rv" aria-labelledby="o1">
           <div class="o-top"><div><h3 class="o-name" id="o1">Sprint</h3><p class="o-sub">Une journée pour comprendre les agents et en construire un premier.</p></div></div>
           <span class="dur"><b>1 jour</b>de travail encadré, sur votre campus</span>
           <div>
@@ -385,15 +413,15 @@ h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:800}
             <p class="per" data-group="par groupe, jusqu'à 30 étudiants" data-student="par étudiant, pour un groupe de 30 (arrondi)">par groupe, jusqu'à 30 étudiants</p>
           </div>
           <ul class="incl">
-            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Comprendre les agents, avec quiz</span></li>
-            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Labo A : un premier agent guidé, en cinq étapes</span></li>
-            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Labo B : une recette réutilisable</span></li>
-            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Un rapport de fin d'atelier pour chaque étudiant</span></li>
-            <li class="no"><span class="chk"><svg><use href="#dash"/></svg></span><span>Pas de défi en équipe, de tests ni de présentation finale</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#ok"/></svg></span><span>Comprendre les agents, avec quiz</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#ok"/></svg></span><span>Labo A : un premier agent guidé, en cinq étapes</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#ok"/></svg></span><span>Labo B : une recette réutilisable</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#ok"/></svg></span><span>Un rapport de fin d'atelier pour chaque étudiant</span></li>
+            <li class="no"><span class="chk"><svg aria-hidden="true"><use href="#dash"/></svg></span><span>Pas de défi en équipe, de tests ni de présentation finale</span></li>
           </ul>
           <p class="fit">Idéal pour une journée IA, un club étudiant ou une première collaboration.</p>
         </article>
-        <article class="offer feat" aria-labelledby="o2">
+        <article class="offer feat rv" aria-labelledby="o2">
           <div class="o-top"><div><h3 class="o-name" id="o2">Buildathon</h3><p class="o-sub">Deux jours pour construire un agent, le tester face aux pannes et aux manipulations, puis le présenter.</p></div><span class="badge">Recommandé</span></div>
           <span class="dur"><b>2 jours</b>de travail encadré, sur votre campus</span>
           <div>
@@ -401,12 +429,12 @@ h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:800}
             <p class="per" data-group="par groupe, jusqu'à 30 étudiants" data-student="par étudiant, pour un groupe de 30 (arrondi)">par groupe, jusqu'à 30 étudiants</p>
           </div>
           <ul class="incl">
-            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Tout le contenu du Sprint</span></li>
-            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Un défi par équipe de 3 ou 4, adaptable à votre filière</span></li>
-            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Tests automatiques, mesures et scénarios de manipulation</span></li>
-            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Présentation finale avec grille d'évaluation</span></li>
-            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Rapport et attestation de participation pour chaque étudiant</span></li>
-            <li><span class="chk"><svg><use href="#ok"/></svg></span><span>Un bilan pour l'établissement : réussite aux labos et retours des étudiants</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#ok"/></svg></span><span>Tout le contenu du Sprint</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#ok"/></svg></span><span>Un défi par équipe de 3 ou 4, adaptable à votre filière</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#ok"/></svg></span><span>Tests automatiques, mesures et scénarios de manipulation</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#ok"/></svg></span><span>Présentation finale avec grille d'évaluation</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#ok"/></svg></span><span>Rapport et attestation de participation pour chaque étudiant</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#ok"/></svg></span><span>Un bilan pour l'établissement : réussite aux labos et retours des étudiants</span></li>
           </ul>
           <p class="fit">Idéal pour un module, une semaine thématique ou un projet de fin de semestre.</p>
         </article>
@@ -418,12 +446,11 @@ h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:800}
   <section style="padding:clamp(48px,7vw,96px) max(3vw,12px) 0">
     <div class="closing"><div class="wrap">
       <h2>Réservons une date sur votre campus.</h2>
-      <div class="next">
-        <div><em>1</em><b>Un échange de 30 minutes</b><span>pour choisir entre Sprint et Buildathon, et le défi adapté à votre filière.</span></div>
-        <div><em>2</em><b>Une date fixée ensemble</b><span>pour un groupe de 30 étudiants au plus.</span></div>
-        <div><em>3</em><b>Un atelier clé en main</b><span>Nous apportons le cahier, les défis, les tests et l'animation.</span></div>
-      </div>
-      <div class="ctas"><a class="btn btn-pri" href="#formats">Comparer les formats</a><a class="btn btn-sec" href="#top">Revenir en haut</a></div>
+      <ol class="next">
+        <li class="rv"><em>1</em><b>Un échange de 30 minutes</b><span>pour choisir entre Sprint et Buildathon, et le défi adapté à votre filière.</span></li>
+        <li class="rv"><em>2</em><b>Une date fixée ensemble</b><span>pour un groupe de 30 étudiants au plus.</span></li>
+        <li class="rv"><em>3</em><b>Un atelier clé en main</b><span>Nous apportons le cahier, les défis, les tests et l'animation.</span></li>
+      </ol>
     </div></div>
   </section>
 </main>
@@ -479,6 +506,15 @@ h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:800}
   };
   btns.forEach(b=>b.addEventListener('click', ()=>{ if(b.dataset.mode!==mode) set(b.dataset.mode); }));
   set('group');
+
+  /* Scroll reveal: cards enter in sequence as each group reaches the viewport */
+  if(!reduce && 'IntersectionObserver' in window){
+    document.documentElement.classList.add('js-rv');
+    const groups = new Map();
+    document.querySelectorAll('.rv').forEach(el=>{ const p=el.parentElement; const i=groups.get(p)||0; el.style.setProperty('--i', Math.min(i,5)); groups.set(p,i+1); });
+    const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px', threshold:.12});
+    document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  }
 }
 </script>
 </body>
